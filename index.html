@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ni pedo - Peso Pluma x Tito Double P</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Oswald', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            color: #e0e0e0;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,.03) 2px, rgba(255,255,255,.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255,255,255,.03) 2px, rgba(255,255,255,.03) 4px);
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.3;
+        }
+
+        .grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 2;
+            mix-blend-mode: overlay;
+        }
+
+        .war-line {
+            position: fixed;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #666, transparent);
+            animation: scanline 8s linear infinite;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        @keyframes scanline {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 5rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+            text-shadow: 
+                0 0 20px rgba(255,255,255,0.3),
+                4px 4px 0 #333,
+                8px 8px 0 #1a1a1a;
+            animation: glitchTitle 5s infinite;
+        }
+
+        @keyframes glitchTitle {
+            0%, 90%, 100% { transform: skew(0deg); }
+            91% { transform: skew(-2deg); }
+            93% { transform: skew(2deg); }
+            95% { transform: skew(-1deg); }
+        }
+
+        .artists {
+            font-size: 1.5rem;
+            color: #999;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .album {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #666;
+            letter-spacing: 2px;
+        }
+
+        .decorative-lines {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #444, transparent);
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: -1;
+        }
+
+        .decorative-lines::before,
+        .decorative-lines::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 2px solid #444;
+            transform: rotate(45deg);
+        }
+
+        .decorative-lines::before {
+            left: -30px;
+        }
+
+        .decorative-lines::after {
+            right: -30px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            padding: 0 10px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            border: 2px solid #444;
+            color: #e0e0e0;
+            padding: 12px 30px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            min-width: 120px;
+            touch-action: manipulation;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            border-color: #666;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn.active {
+            background: linear-gradient(135deg, #444, #2a2a2a);
+            border-color: #888;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #555, #888, #555);
+            width: 0%;
+            transition: width 0.1s linear;
+            position: relative;
+            box-shadow: 0 0 20px rgba(136,136,136,0.5);
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3));
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(100px); }
+        }
+
+        .lyrics-container {
+            position: relative;
+            min-height: 400px;
+            padding: 40px;
+            background: rgba(0,0,0,0.3);
+            border: 2px solid #2a2a2a;
+            border-left: 4px solid #444;
+            backdrop-filter: blur(10px);
+        }
+
+        .lyric-line {
+            font-size: 1.8rem;
+            line-height: 2.5;
+            margin-bottom: 20px;
+            color: #555;
+            transition: all 0.4s ease;
+            font-weight: 400;
+            letter-spacing: 1px;
+            opacity: 0.4;
+            transform: translateX(-20px);
+            border-left: 3px solid transparent;
+            padding-left: 20px;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .lyric-line:hover {
+            color: #888;
+            opacity: 0.6;
+        }
+
+        .lyric-line.active {
+            color: #fff;
+            font-weight: 700;
+            opacity: 1;
+            transform: translateX(0) scale(1.05);
+            text-shadow: 
+                0 0 20px rgba(255,255,255,0.5),
+                2px 2px 4px rgba(0,0,0,0.8);
+            border-left-color: #888;
+            animation: pulse 0.5s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translateX(0) scale(1.05); }
+            50% { transform: translateX(0) scale(1.08); }
+        }
+
+        .lyric-line.past {
+            color: #444;
+            opacity: 0.3;
+        }
+
+        .section-label {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            color: #888;
+            letter-spacing: 3px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+            opacity: 0.6;
+        }
+
+        .corner-decoration {
+            position: fixed;
+            width: 100px;
+            height: 100px;
+            border: 2px solid #333;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .corner-decoration:nth-child(1) {
+            top: 20px;
+            left: 20px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .corner-decoration:nth-child(2) {
+            top: 20px;
+            right: 20px;
+            border-left: none;
+            border-bottom: none;
+        }
+
+        .corner-decoration:nth-child(3) {
+            bottom: 20px;
+            left: 20px;
+            border-right: none;
+            border-top: none;
+        }
+
+        .corner-decoration:nth-child(4) {
+            bottom: 20px;
+            right: 20px;
+            border-left: none;
+            border-top: none;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+                letter-spacing: 4px;
+                text-shadow: 
+                    0 0 15px rgba(255,255,255,0.3),
+                    2px 2px 0 #333,
+                    4px 4px 0 #1a1a1a;
+            }
+
+            .artists {
+                font-size: 1rem;
+                letter-spacing: 2px;
+            }
+
+            .album {
+                font-size: 0.8rem;
+            }
+
+            .controls {
+                gap: 10px;
+            }
+
+            .btn {
+                padding: 10px 15px;
+                font-size: 0.85rem;
+                letter-spacing: 1px;
+                min-width: 100px;
+            }
+            
+            .btn:active {
+                transform: scale(0.95);
+            }
+
+            .lyric-line {
+                font-size: 1.2rem;
+                line-height: 2;
+                margin-bottom: 15px;
+                padding-left: 15px;
+            }
+
+            .section-label {
+                font-size: 1rem;
+                letter-spacing: 2px;
+            }
+
+            .lyrics-container {
+                padding: 20px;
+            }
+
+            .corner-decoration {
+                width: 40px;
+                height: 40px;
+            }
+
+            .container {
+                padding: 20px 15px;
+            }
+
+            .header {
+                margin-bottom: 40px;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .title {
+                font-size: 4rem;
+                letter-spacing: 6px;
+            }
+
+            .lyric-line {
+                font-size: 1.5rem;
+                line-height: 2.2;
+            }
+
+            .corner-decoration {
+                width: 80px;
+                height: 80px;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .container {
+                max-width: 1100px;
+            }
+
+            .lyric-line {
+                font-size: 2rem;
+            }
+
+            .title {
+                font-size: 6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grain"></div>
+    <div class="war-line"></div>
+    <div class="corner-decoration"></div>
+    <div class="corner-decoration"></div>
+    <div class="corner-decoration"></div>
+    <div class="corner-decoration"></div>
+
+    <div class="container">
+        <div class="header">
+            <div class="decorative-lines"></div>
+            <h1 class="title">ni pedo</h1>
+            <p class="artists">Peso Pluma x Tito Double P</p>
+            <p class="album">DINASTÍA - 2025</p>
+        </div>
+
+        <div class="controls">
+            <button class="btn" id="playBtn">▶ Play</button>
+            <button class="btn" id="pauseBtn">⏸ Pause</button>
+            <button class="btn" id="restartBtn">↻ Restart</button>
+            <button class="btn" id="nextBtn">⏭ Siguiente Línea</button>
+            <button class="btn" id="prevBtn">⏮ Línea Anterior</button>
+        </div>
+        
+        <div style="text-align: center; margin-bottom: 30px; color: #888; font-size: 0.9rem; padding: 0 10px;">
+            <p style="margin-bottom: 10px;">Velocidad: <input type="range" id="speedControl" min="0.5" max="1.5" step="0.05" value="1" style="width: 200px; max-width: 80%; vertical-align: middle;"> <span id="speedValue">1.0x</span></p>
+            <p style="margin-top: 10px; font-size: 0.85rem;">Haz click en cualquier parte para avanzar • Usa las flechas ← → o los botones</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <div class="lyrics-container" id="lyricsContainer"></div>
+    </div>
+
+    <script>
+        const lyrics = [
+            { section: "Verso 1: Peso Pluma & Tito Double P", time: 0, lines: [
+                { text: "Por quererte, ando pedo y bien agüitado", time: 4 },
+                { text: "Por pensar que ese día yo estaría a tu lado", time: 8.5 },
+                { text: "Todos locos, desnudos, bien abrazados", time: 13 },
+                { text: "Y hoy no quiere ni verme, me traes enculado", time: 17.5 },
+                { text: "", time: 22 },
+                { text: "Ay, qué pedo, me empedo y me entra la rabia", time: 22.5 },
+                { text: "Sin tu amor, desvarío, me falta la calma", time: 27 },
+                { text: "Es inútil pensar que estés en mi cama", time: 31.5 },
+                { text: "Y saber que fallé es lo que me chinga el alma", time: 36 }
+            ]},
+            { section: "Coro: Peso Pluma & Tito Double P", time: 40, lines: [
+                { text: "Otra rotura más al corazón", time: 40.5 },
+                { text: "Otra vez que me voy sin nada", time: 45 },
+                { text: "Otra vez que entrego todo mi amor", time: 49.5 },
+                { text: "Y otra vez que me dan la espalda", time: 54 },
+                { text: "", time: 58 },
+                { text: "Pero no supe qué sucedió", time: 59 },
+                { text: "De repente todo se acaba", time: 63.5 },
+                { text: "Cupido otra vez me traicionó", time: 68 },
+                { text: "No hay pedo, al rato se me pasa", time: 72.5 }
+            ]},
+            { section: "Interludio: Tito Double P", time: 77, lines: [
+                { text: "Al rato se me pasa", time: 77.5 },
+                { text: "Jajaja", time: 79.5 },
+                { text: "¡Jajay!", time: 81 },
+                { text: "Mamá", time: 83 }
+            ]},
+            { section: "Verso 2: Tito Double P", time: 86, lines: [
+                { text: "Tú te vas cuando yo voy llegando", time: 86.5 },
+                { text: "Bueno, dime, mija, a qué estamos jugando", time: 91 },
+                { text: "Hasta el pinche perro se mira agüitado", time: 95.5 },
+                { text: "Y, la neta, hasta loco te sigo pensando", time: 100 }
+            ]},
+            { section: "Coro: Tito Double P & Peso Pluma", time: 104, lines: [
+                { text: "Otra rotura más al corazón", time: 104.5 },
+                { text: "Otra vez que me voy sin nada", time: 109 },
+                { text: "Otra vez que entrego todo mi amor", time: 113.5 },
+                { text: "Y otra vez que me dan la espalda", time: 118 },
+                { text: "", time: 122 },
+                { text: "Pero no supe qué sucedió", time: 122.5 },
+                { text: "De repente todo se acaba", time: 127 },
+                { text: "Cupido otra vez me traicionó", time: 131.5 },
+                { text: "No hay pedo, al rato se me pasa, mi vieja", time: 136 }
+            ]},
+            { section: "Outro: Peso Pluma", time: 141, lines: [
+                { text: "¡Yayay!", time: 141.5 },
+                { text: "Mi Tita", time: 144 },
+                { text: "¡Chau!", time: 146 },
+                { text: "A ver, saca esa botella pa' acá, Tito", time: 148 },
+                { text: "Te doy un shot", time: 152 },
+                { text: "Ah, ah", time: 156 }
+            ]}
+        ];
+
+        let currentTime = 0;
+        let isPlaying = false;
+        let animationFrame;
+        let startTime;
+        let pausedTime = 0;
+        const totalDuration = 187; // 3:07 in seconds
+
+        const playBtn = document.getElementById('playBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const speedControl = document.getElementById('speedControl');
+        const speedValue = document.getElementById('speedValue');
+        const lyricsContainer = document.getElementById('lyricsContainer');
+        const progressBar = document.getElementById('progressBar');
+
+        let playbackSpeed = 1.0;
+        let currentLineIndex = 0;
+        let allLines = [];
+
+        speedControl.addEventListener('input', (e) => {
+            playbackSpeed = parseFloat(e.target.value);
+            speedValue.textContent = playbackSpeed.toFixed(1) + 'x';
+        });
+
+        function getAllLinesArray() {
+            const lines = [];
+            lyrics.forEach(section => {
+                section.lines.forEach(line => {
+                    if (line.text) {
+                        lines.push(line);
+                    }
+                });
+            });
+            return lines;
+        }
+
+        function renderLyrics() {
+            lyricsContainer.innerHTML = '';
+            let globalIndex = 0;
+            
+            lyrics.forEach((section, sectionIndex) => {
+                const sectionLabel = document.createElement('div');
+                sectionLabel.className = 'section-label';
+                sectionLabel.textContent = section.section;
+                sectionLabel.dataset.section = sectionIndex;
+                lyricsContainer.appendChild(sectionLabel);
+
+                section.lines.forEach((line, lineIndex) => {
+                    if (line.text) {
+                        const lineElement = document.createElement('div');
+                        lineElement.className = 'lyric-line';
+                        lineElement.textContent = line.text;
+                        lineElement.dataset.time = line.time;
+                        lineElement.dataset.section = sectionIndex;
+                        lineElement.dataset.line = lineIndex;
+                        lineElement.dataset.globalIndex = globalIndex;
+                        
+                        // Add click event to advance to this line
+                        lineElement.addEventListener('click', () => {
+                            currentTime = line.time;
+                            pausedTime = currentTime;
+                            currentLineIndex = parseInt(lineElement.dataset.globalIndex);
+                            startTime = null;
+                            updateLyrics();
+                        });
+                        
+                        lyricsContainer.appendChild(lineElement);
+                        globalIndex++;
+                    }
+                });
+            });
+        }
+
+        function updateLyrics() {
+            const lines = document.querySelectorAll('.lyric-line');
+            let activeFound = false;
+            let closestLineIndex = 0;
+            let minDiff = Infinity;
+            
+            lines.forEach((line, index) => {
+                const lineTime = parseFloat(line.dataset.time);
+                line.classList.remove('active', 'past');
+                
+                // Find closest line to current time
+                const diff = Math.abs(currentTime - lineTime);
+                if (diff < minDiff) {
+                    minDiff = diff;
+                    closestLineIndex = index;
+                }
+                
+                if (!activeFound && currentTime >= lineTime) {
+                    // Check if we're before the next line
+                    let nextTime = Infinity;
+                    if (index < lines.length - 1) {
+                        nextTime = parseFloat(lines[index + 1].dataset.time);
+                    }
+                    
+                    if (currentTime < nextTime) {
+                        line.classList.add('active');
+                        activeFound = true;
+                        currentLineIndex = parseInt(line.dataset.globalIndex);
+                        
+                        // Smooth scroll to active line
+                        line.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    } else if (currentTime >= lineTime) {
+                        line.classList.add('past');
+                    }
+                }
+            });
+
+            // Update progress bar
+            const progress = (currentTime / totalDuration) * 100;
+            progressBar.style.width = `${Math.min(progress, 100)}%`;
+        }
+
+        function animate(timestamp) {
+            if (!startTime) startTime = timestamp;
+            const elapsed = ((timestamp - startTime) / 1000) * playbackSpeed;
+            currentTime = pausedTime + elapsed;
+
+            updateLyrics();
+
+            if (currentTime < totalDuration && isPlaying) {
+                animationFrame = requestAnimationFrame(animate);
+            } else if (currentTime >= totalDuration) {
+                isPlaying = false;
+                playBtn.classList.remove('active');
+            }
+        }
+
+        playBtn.addEventListener('click', () => {
+            if (!isPlaying) {
+                isPlaying = true;
+                startTime = null;
+                playBtn.classList.add('active');
+                pauseBtn.classList.remove('active');
+                animationFrame = requestAnimationFrame(animate);
+            }
+        });
+
+        pauseBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                isPlaying = false;
+                pausedTime = currentTime;
+                cancelAnimationFrame(animationFrame);
+                playBtn.classList.remove('active');
+                pauseBtn.classList.add('active');
+            }
+        });
+
+        restartBtn.addEventListener('click', () => {
+            isPlaying = false;
+            currentTime = 0;
+            pausedTime = 0;
+            startTime = null;
+            currentLineIndex = 0;
+            cancelAnimationFrame(animationFrame);
+            playBtn.classList.remove('active');
+            pauseBtn.classList.remove('active');
+            updateLyrics();
+            progressBar.style.width = '0%';
+        });
+
+        nextBtn.addEventListener('click', () => {
+            allLines = getAllLinesArray();
+            if (currentLineIndex < allLines.length - 1) {
+                currentLineIndex++;
+                const nextLine = allLines[currentLineIndex];
+                currentTime = nextLine.time;
+                pausedTime = currentTime;
+                startTime = null;
+                updateLyrics();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            allLines = getAllLinesArray();
+            if (currentLineIndex > 0) {
+                currentLineIndex--;
+                const prevLine = allLines[currentLineIndex];
+                currentTime = prevLine.time;
+                pausedTime = currentTime;
+                startTime = null;
+                updateLyrics();
+            }
+        });
+
+        // Keyboard controls
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                nextBtn.click();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevBtn.click();
+            } else if (e.key === ' ') {
+                e.preventDefault();
+                if (isPlaying) {
+                    pauseBtn.click();
+                } else {
+                    playBtn.click();
+                }
+            }
+        });
+
+        // Click anywhere to advance (except on buttons and controls)
+        document.addEventListener('click', (e) => {
+            // Don't advance if clicking on buttons or controls
+            if (e.target.tagName === 'BUTTON' || 
+                e.target.tagName === 'INPUT' || 
+                e.target.closest('.controls') ||
+                e.target.classList.contains('lyric-line')) {
+                return;
+            }
+            nextBtn.click();
+        });
+
+        // Initialize
+        allLines = getAllLinesArray();
+        renderLyrics();
+        updateLyrics();
+    </script>
+</body>
+</html>
